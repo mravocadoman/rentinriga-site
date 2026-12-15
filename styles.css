@@ -50,8 +50,6 @@ h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
 h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; }
 p { margin: 0 0 1em; }
 .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 .74rem/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--primary-dark); background: var(--primary-soft); border: 1px solid rgba(31, 94, 255, .14); border-radius: 999px; padding: 7px 12px; margin-bottom: 18px; }
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .lead { font-size: 1.125rem; color: var(--ink-2); max-width: 60ch; }
 .muted { color: var(--ink-2); }
 .small { font-size: .875rem; }
@@ -210,7 +208,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* ---------- Wizard ---------- */
 .request { background: radial-gradient(700px 420px at 0% 0%, rgba(31, 94, 255, .35), transparent 60%), radial-gradient(600px 400px at 100% 100%, rgba(56, 189, 248, .14), transparent 60%), var(--navy); color: #fff; }
-.request .eyebrow { color: #a9c1ff; background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); }
 .request .lead { color: rgba(255, 255, 255, .78); }
 .request-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
 @media (max-width: 900px) { .request-grid { grid-template-columns: 1fr; } }

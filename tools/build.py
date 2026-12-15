@@ -187,7 +187,6 @@ def area_page(a):
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/areas/">Neighbourhoods</a> / <span>{name}</span></nav>
-        <p class="eyebrow">Riga neighbourhood guide</p>
         <h1>Renting in {name}{lv}</h1>
         <p class="lead">{escape(a['tagline'])} {escape(a['feel'])}</p>
         <div class="guide-actions">
@@ -250,7 +249,6 @@ def areas_index():
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Neighbourhoods</span></nav>
-        <p class="eyebrow">Neighbourhood guides</p>
         <h1>Where to live in Riga</h1>
         <p class="lead">Eleven popular Riga neighbourhoods compared: average asking rents, what each area is like and how it connects to the rest of the city. Not sure yet? <a href="/#match">Try the neighbourhood matcher</a>.</p>
       </div>
@@ -290,7 +288,6 @@ def prices_page():
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Rent prices</span></nav>
-        <p class="eyebrow">Updated {DATA['updated'][:4]}</p>
         <h1>Rent prices in Riga (2026)</h1>
         <p class="lead">Average asking rents by neighbourhood and flat size, from listings published between March and October 2026. Rents are per month and exclude utilities.</p>
         <ul class="stats">
@@ -376,7 +373,6 @@ def how_to_rent():
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>How to rent in Riga</span></nav>
-        <p class="eyebrow">Step-by-step guide</p>
         <h1>How to rent a flat in Riga as a foreigner</h1>
         <p class="lead">Six steps from setting a budget to getting your keys, with the costs, the Latvian words you’ll meet in listings, and the rules that protect you. Updated for 2026.</p>
         <div class="guide-actions">
