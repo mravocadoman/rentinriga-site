@@ -99,7 +99,7 @@ def page(path, title, description, body, extra_head=''):
       <div class="wrap cta-inner">
         <div>
           <h2>Moving to Riga soon?</h2>
-          <p>Send one request and let agents who know the city do the searching. It takes about two minutes and it’s free.</p>
+          <p>Send one request and we’ll do the searching with partners who know the city. It takes about two minutes and it’s free.</p>
         </div>
         <a class="btn btn-primary btn-light" href="/#request">Get flat offers {ARROW}</a>
       </div>
@@ -111,7 +111,7 @@ def page(path, title, description, body, extra_head=''):
       <div class="foot-grid">
         <div>
           <a class="logo" href="/">{LOGO_DARK} <span>Riga Flat <span class="accent">Match</span></span></a>
-          <p>Free flat-matching for people relocating to Riga, Latvia. We connect tenants with rental agencies. We don’t own or list flats ourselves.</p>
+          <p>Free flat-finding help for people moving to Riga, Latvia. We match your request with flats from partner agencies and private owners, and help you through viewings and the lease.</p>
         </div>
         <div>
           <p class="foot-h">Guides</p>
@@ -178,7 +178,7 @@ def area_page(a):
     lv = f' <span class="muted">({escape(a["lv"])} in Latvian)</span>' if a['lv'] != a['name'] else ''
     others = ''.join(area_card_link(o) for o in AREAS if o['id'] != a['id'])
     title = f'Renting a flat in {a["name"]}, Riga (2026): rents and area guide'
-    desc = f'{a["tagline"]} Average asking rent for a 2-room flat in {a["name"]}: {eur(r2)} a month (Mar–Oct 2026). Get offers from rental agencies for free.'
+    desc = f'{a["tagline"]} Average asking rent for a 2-room flat in {a["name"]}: {eur(r2)} a month (Mar–Oct 2026). Get matching flats from agencies and owners for free.'
     crumbs = ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Riga Flat Match', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Neighbourhoods', 'item': SITE + '/areas/'},
@@ -422,7 +422,7 @@ def how_to_rent():
 
         <div class="how-cta">
           <h2>Rather not do all of this alone?</h2>
-          <p>Tell us your dates, budget and areas in about two minutes. We pass your request to up to three rental agencies, who reply with flats that fit. It’s free for you.</p>
+          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit from partner agencies and private owners, and help you with viewings. It’s free for you.</p>
           <a class="btn btn-primary" href="/#request">Get flat offers {ARROW}</a>
         </div>
       </article>
