@@ -12,7 +12,7 @@ What you get:
 - Limited competition: each request goes to three agencies at most.
 - Requests from Russian speakers too, because the site runs in English and Russian.
 
-Your first 10 leads are free. After that, each lead costs €20 (plus VAT if applicable), invoiced monthly. There's no monthly fee and no long contract, and you can stop at any time.
+Your first 3 leads are free. After that, each lead costs €50 (plus VAT if applicable), invoiced monthly. There's no monthly fee and no long contract, and you can stop at any time.
 
 We ask partners for three things only: reply within one working day, never ask for money before a viewing, and state the commission up front.
 

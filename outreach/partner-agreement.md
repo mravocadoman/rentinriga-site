@@ -20,9 +20,9 @@ and
 
 ## 2. Fees
 
-2.1 The first 10 Leads are free.
+2.1 The first 3 Leads are free.
 
-2.2 After that, each Lead costs **EUR 20** (plus VAT if applicable).
+2.2 After that, each Lead costs **EUR 50** (plus VAT if applicable).
 
 2.3 Riga Flat Match invoices monthly, listing the Leads sent that month. Invoices are payable within 14 days.
 

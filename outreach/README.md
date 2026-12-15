@@ -12,7 +12,7 @@ Everything needed to sign the first rental agencies. Nothing in this folder is d
 
 ## Offer in one line
 
-First 10 leads free, then €20 per lead (plus VAT if applicable), at most three agencies per request, no monthly fee, stop any time.
+First 3 leads free, then €50 per lead (plus VAT if applicable), at most three agencies per request, no monthly fee, stop any time.
 
 ## How to run it (weeks 1–2 of the plan)
 

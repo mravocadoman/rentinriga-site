@@ -228,7 +228,7 @@ const mail = node({
     parameters: {
       resource: 'message',
       operation: 'send',
-      sendTo: 'rihards.zeila@gmail.com',
+      sendTo: 'rihards.zeila@gmail.com, rihards@marketingaskola.lv',
       subject: expr("{{ $('Parse and gate').item.json.subject }}"),
       emailType: 'text',
       message: expr("{{ $('Parse and gate').item.json.detail }}"),
@@ -282,12 +282,31 @@ const confirmMail = node({
       sendTo: expr("{{ $('Parse and gate').item.json.confirm.to }}"),
       subject: expr("{{ $('Parse and gate').item.json.confirm.subject }}"),
       emailType: 'text',
-      message: expr("{{ $('Parse and gate').item.json.confirm.text }}"),
+      message: expr('{{ $json.text }}'),
       options: { appendAttribution: false, senderName: 'Riga Flat Match' },
     },
     credentials: { gmailOAuth2: { id: 'OxLeeAoOPOzsUtpV', name: 'Rihards personal | Gmail account' } },
   },
 });
+
+// The tenant reply is written by Claude from the request (tenant text goes in as data, never as
+// instructions). 'Pick reply text' validates it and falls back to the fixed confirm.text on any API
+// error or failed check. Live prompt text: n8n workflow Bx3M3FCdtLpM5LkA, node 'Build Claude request'.
+const buildAsk = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: 'Build Claude request', parameters: { mode: 'runOnceForAllItems', jsCode: '/* see live node: builds { body } for POST /v1/messages, model claude-opus-5-5, effort low, fallbacks "default" */' } } });
+const askClaude = node({ type: 'n8n-nodes-base.httpRequest', version: 4.5, config: { name: 'Claude writes reply', onError: 'continueRegularOutput', alwaysOutputData: true, parameters: {
+  method: 'POST', url: 'https://api.anthropic.com/v1/messages', authentication: 'predefinedCredentialType', nodeCredentialType: 'anthropicApi',
+  sendHeaders: true, headerParameters: { parameters: [{ name: 'anthropic-version', value: '2026-10-21' }, { name: 'anthropic-beta', value: 'server-side-fallback-2026-07-01' }] },
+  sendBody: true, specifyBody: 'json', jsonBody: '={{ JSON.stringify($json.body) }}', options: { timeout: 90000 } },
+  credentials: { anthropicApi: { id: 'F6k70yg0QoVIdOmC', name: 'Anthropic account' } } } });
+const pickText = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: 'Pick reply text', parameters: { mode: 'runOnceForAllItems', jsCode: `const fallback = $('Parse and gate').first().json.confirm.text;
+const r = ($input.first() || {}).json || {};
+let text = '';
+if (r.stop_reason === 'end_turn' && Array.isArray(r.content)) text = r.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+const urls = text.match(/https?:\/\/[^\s)]+/g) || [];
+const ok = text.length >= 300 && text.length <= 3500
+  && urls.every((u) => /^https:\/\/rentinrigalatvia\.lv\/(ru\/)?$/.test(u.replace(/[.,]$/, '')))
+  && !text.includes('@') && !/[<>]/.test(text) && !/\*\*|^#/m.test(text);
+return [{ json: { text: ok ? text : fallback, by: ok ? 'claude' : 'template' } }];` } } });
 
 export default workflow('rentinriga-lead', 'Rent in Riga — leads', { settings: { executionOrder: 'v1', errorWorkflow: 'R9OmXjBXdhYetZkM' } })
   .add(hook)
@@ -296,4 +315,4 @@ export default workflow('rentinriga-lead', 'Rent in Riga — leads', { settings:
   .to(reply)
   .to(mail)
   .to(ping)
-  .to(wantsConfirm.onTrue(confirmMail));
+  .to(wantsConfirm.onTrue(buildAsk.to(askClaude).to(pickText).to(confirmMail)));

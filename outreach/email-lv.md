@@ -12,7 +12,7 @@ Ko iegūstat Jūs:
 - ierobežotu konkurenci, jo katru pieteikumu saņem ne vairāk kā trīs aģentūras;
 - pieteikumus arī no krieviski runājošiem īrniekiem, jo lapa darbojas angliski un krieviski.
 
-Pirmie 10 pieteikumi ir bez maksas, un pēc tam viens pieteikums maksā 20 € (+ PVN, ja piemērojams). Rēķinu izrakstām reizi mēnesī, abonēšanas maksas un ilgtermiņa līguma nav, un sadarbību var pārtraukt jebkurā brīdī.
+Pirmie 3 pieteikumi ir bez maksas, un pēc tam viens pieteikums maksā 50 € (+ PVN, ja piemērojams). Rēķinu izrakstām reizi mēnesī, abonēšanas maksas un ilgtermiņa līguma nav, un sadarbību var pārtraukt jebkurā brīdī.
 
 No partneriem lūdzam tikai trīs lietas: atbildēt vienas darba dienas laikā, neprasīt naudu pirms dzīvokļa apskates un jau sākumā skaidri pateikt komisijas apmēru.
 

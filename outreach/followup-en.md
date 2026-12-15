@@ -2,7 +2,7 @@ Subject: Re: Tenant leads from people relocating to Riga
 
 Hi {first name},
 
-Just following up on my note about tenant leads, in case it got buried. You don't have to take it on trust: we can send your first 10 leads free, so you can judge the quality yourself.
+Just following up on my note about tenant leads, in case it got buried. You don't have to take it on trust: we can send your first 3 leads free, so you can judge the quality yourself.
 
 If it's not relevant right now, just tell me and I won't follow up again.
 
