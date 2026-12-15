@@ -103,7 +103,7 @@ def sources(keys):
 GUIDES = []  # (slug, card title, card text) for the index, in order
 
 
-def article(slug, title, desc, h1, eyebrow, lead, hero_stats, sections, faq, src, related, info_alt):
+def article(slug, title, desc, h1, lead, hero_stats, sections, faq, src, related, info_alt):
     """sections: [(id, heading, html)]. Writes /guides/<slug>/ with a contents box, FAQ, sources and
     the infographic with its embed code."""
     url = f'{SITE}/guides/{slug}/'
@@ -118,7 +118,6 @@ def article(slug, title, desc, h1, eyebrow, lead, hero_stats, sections, faq, src
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{escape(h1)}</span></nav>
-        <p class="eyebrow">{escape(eyebrow)}</p>
         <h1>{escape(h1)}</h1>
         <p class="lead">{lead}</p>
         <p class="article-meta">Updated {UPDATED[8:].lstrip("0")} November 2026 · Riga Flat Match</p>
@@ -143,8 +142,8 @@ def article(slug, title, desc, h1, eyebrow, lead, hero_stats, sections, faq, src
 
         <div class="how-cta">
           <h2>Looking for a flat in Riga?</h2>
-          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit from partner agencies and private owners, and help you with viewings. It’s free for you.</p>
-          <a class="btn btn-primary" href="/#request">Get flat offers {ARROW}</a>
+          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit, including private-owner flats on Latvian-only sites, and handle viewings and the contract in English.</p>
+          <a class="btn btn-primary" href="/#request">Find me a flat {ARROW}</a>
         </div>
 
         <div class="faq" id="faq">
@@ -232,7 +231,7 @@ def cost_of_living():
     article('cost-of-living-in-riga',
             'Cost of living in Riga, Latvia (2026): monthly budget breakdown | Riga Flat Match',
             f'What it costs to live in Riga in 2026: about {eur(single)} a month for one person in a studio, {eur(family)} for a family of four. Rent by area, utilities, food and transport prices.',
-            'Cost of living in Riga (2026)', 'Data guide',
+            'Cost of living in Riga (2026)',
             f'What a month in Riga really costs in 2026, built from {len(AREAS)} neighbourhoods of rent data, official statistics and crowd-sourced prices.',
             [(eur(single), 'one person in a studio, per month'), (eur(family), 'family of four, 2-bedroom flat'),
              (eur(rent1), 'average studio rent'), (eur(TRANSPORT['month']), 'monthly transport ticket')],
@@ -307,7 +306,7 @@ def salary():
     article('average-salary-latvia',
             'Average salary in Latvia 2026: net pay, tax calculator and rent | Riga Flat Match',
             f'Average salary in Latvia in 2026: {eur(WAGE["gross"])} gross, {eur(WAGE["net"])} net; {eur(WAGE["riga_gross"])} in Riga. 2026 tax rules, a take-home pay calculator and how much of a salary goes on rent.',
-            'Average salary in Latvia (2026), and how far it goes on rent', 'Data guide',
+            'Average salary in Latvia (2026), and how far it goes on rent',
             'Official 2026 wage figures, a take-home pay calculator with this year’s tax rules, and what share of a salary rent takes in each Riga neighbourhood.',
             [(eur(WAGE['gross']), 'average gross wage'), (eur(WAGE['net']), 'average take-home pay'),
              (eur(WAGE['riga_gross']), 'average gross in Riga'), (eur(WAGE['min']), 'minimum wage 2026')],
@@ -355,7 +354,7 @@ def moving():
     article('moving-to-latvia',
             'Moving to Latvia in 2026: step-by-step checklist | Riga Flat Match',
             'Moving to Latvia or Riga in 2026: residence permits and EU registration, personal code, declaring your address, healthcare, finding a flat and your first weeks. With official links.',
-            'Moving to Latvia: the 2026 checklist', 'Step-by-step guide',
+            'Moving to Latvia: the 2026 checklist',
             'Eight steps from permit to tram ticket, in the order you need them, with links to the official pages that have the final word.',
             [('8', 'steps, in order'), ('1 month', 'to declare your address'), ('€0', 'to declare it online'), ('5 years', 'to permanent residence')],
             sections, faq, ['pmlp_work', 'pmlp_rp', 'pmlp_fees', 'pmlp_eu', 'pmlp_code', 'pmlp_decl', 'lvportals', 'nvd', 'rs_fares', 'rs_student', 'csp_wage'],
@@ -415,7 +414,7 @@ def students():
     article('student-housing-riga',
             'Student housing in Riga 2026: dorm prices vs flats | Riga Flat Match',
             f'Student accommodation in Riga for 2026: dorm prices at LU and RSU from {eur(DORMS[0][1])}, studio flats from {eur(min(a["rent"][0] for a in AREAS))}, sharing costs, student transport and where to live.',
-            'Student housing in Riga: dorms vs flats (2026)', 'Data guide',
+            'Student housing in Riga: dorms vs flats (2026)',
             f'University dorm prices, what a studio or shared flat costs by area, and a student’s monthly budget, for the {STUDENTS["mobile"]:.1f} thousand international students who study in Latvia.',
             [(f'{STUDENTS["mobile"]:.1f}k', 'international students'), (f'from {eur(DORMS[0][1])}', 'dorm bed per month'),
              (eur(CITY_AVG[0]), 'average studio rent'), (eur(TRANSPORT['student']), 'student transport ticket')],
@@ -438,7 +437,6 @@ def index():
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
-        <p class="eyebrow">Guides and data</p>
         <h1>Living in Riga: guides and data</h1>
         <p class="lead">Costs, salaries, paperwork and housing for people moving to Riga, built on official statistics and our own rent data. Every guide lists its sources.</p>
       </div>
