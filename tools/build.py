@@ -88,6 +88,7 @@ def page(path, title, description, body, extra_head=''):
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/partners/">For agencies</a></li>
+        <li><a href="/list-your-flat/">For owners</a></li>
       </ul>
       <a class="btn btn-primary" href="/#request">Find me a flat</a>
     </nav>
