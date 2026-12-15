@@ -143,8 +143,8 @@ def article(slug, title, desc, h1, eyebrow, lead, hero_stats, sections, faq, src
 
         <div class="how-cta">
           <h2>Looking for a flat in Riga?</h2>
-          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit from partner agencies and private owners, and help you with viewings. It’s free for you.</p>
-          <a class="btn btn-primary" href="/#request">Get flat offers {ARROW}</a>
+          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit, including private-owner flats on Latvian-only sites, and handle viewings and the contract in English.</p>
+          <a class="btn btn-primary" href="/#request">Find me a flat {ARROW}</a>
         </div>
 
         <div class="faq" id="faq">

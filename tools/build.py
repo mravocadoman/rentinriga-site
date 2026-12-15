@@ -89,7 +89,7 @@ def page(path, title, description, body, extra_head=''):
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/partners/">For agencies</a></li>
       </ul>
-      <a class="btn btn-primary" href="/#request">Get flat offers</a>
+      <a class="btn btn-primary" href="/#request">Find me a flat</a>
     </nav>
   </header>
 
@@ -99,9 +99,9 @@ def page(path, title, description, body, extra_head=''):
       <div class="wrap cta-inner">
         <div>
           <h2>Moving to Riga soon?</h2>
-          <p>Send one request and we’ll do the searching with partners who know the city. It takes about two minutes and it’s free.</p>
+          <p>Send one request. We’ll search the Latvian sites for you and handle the rest in English. It takes about two minutes.</p>
         </div>
-        <a class="btn btn-primary btn-light" href="/#request">Get flat offers {ARROW}</a>
+        <a class="btn btn-primary btn-light" href="/#request">Find me a flat {ARROW}</a>
       </div>
     </section>
   </main>
@@ -111,7 +111,7 @@ def page(path, title, description, body, extra_head=''):
       <div class="foot-grid">
         <div>
           <a class="logo" href="/">{LOGO_DARK} <span>Riga Flat <span class="accent">Match</span></span></a>
-          <p>Free flat-finding help for people moving to Riga, Latvia. We match your request with flats from partner agencies and private owners, and help you through viewings and the lease.</p>
+          <p>An English-speaking rental service for people moving to Riga, Latvia. We find flats, including private-owner flats on Latvian-only sites, and handle viewings, contracts and support in English.</p>
         </div>
         <div>
           <p class="foot-h">Guides</p>
@@ -178,7 +178,7 @@ def area_page(a):
     lv = f' <span class="muted">({escape(a["lv"])} in Latvian)</span>' if a['lv'] != a['name'] else ''
     others = ''.join(area_card_link(o) for o in AREAS if o['id'] != a['id'])
     title = f'Renting a flat in {a["name"]}, Riga (2026): rents and area guide'
-    desc = f'{a["tagline"]} Average asking rent for a 2-room flat in {a["name"]}: {eur(r2)} a month (Mar–Oct 2026). Get matching flats from agencies and owners for free.'
+    desc = f'{a["tagline"]} Average asking rent for a 2-room flat in {a["name"]}: {eur(r2)} a month (Mar–Oct 2026). We find flats there and handle the lease in English.'
     crumbs = ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Riga Flat Match', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Neighbourhoods', 'item': SITE + '/areas/'},
@@ -191,7 +191,7 @@ def area_page(a):
         <h1>Renting in {name}{lv}</h1>
         <p class="lead">{escape(a['tagline'])} {escape(a['feel'])}</p>
         <div class="guide-actions">
-          <a class="btn btn-primary" href="/?area={a['id']}#request">Get flat offers in {name} {ARROW}</a>
+          <a class="btn btn-primary" href="/?area={a['id']}#request">Find me a flat in {name} {ARROW}</a>
           <a class="btn btn-ghost" href="/?area={a['id']}#areas">See it on the map</a>
         </div>
         <ul class="stats">
@@ -422,8 +422,8 @@ def how_to_rent():
 
         <div class="how-cta">
           <h2>Rather not do all of this alone?</h2>
-          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit from partner agencies and private owners, and help you with viewings. It’s free for you.</p>
-          <a class="btn btn-primary" href="/#request">Get flat offers {ARROW}</a>
+          <p>Tell us your dates, budget and areas in about two minutes. We find flats that fit, including private-owner flats on Latvian-only sites, and handle viewings and the contract in English.</p>
+          <a class="btn btn-primary" href="/#request">Find me a flat {ARROW}</a>
         </div>
       </article>
     </section>

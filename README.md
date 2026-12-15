@@ -2,7 +2,7 @@
 
 The site was called "Rent in Riga" until 2026-11-04. It was renamed because an older agency, Rent In Riga (rentinriga.lv, since 2005), uses that name. The domain, the repo and the n8n workflow and table names keep the old name.
 
-rentinrigalatvia.lv rebuilt from WordPress (Divi) as a lead-generation site: people relocating to Riga send one rental request, and we pass it to up to three partner agencies. Static HTML/CSS/JS, English only, no build step. The font (Plus Jakarta Sans, OFL) is self-hosted in `assets/fonts/` (latin + latin-ext, which Latvian letters need). Leaflet loads from cdnjs only when the map scrolls near.
+rentinrigalatvia.lv rebuilt from WordPress (Divi). Since 2026-12-15 it presents an English-speaking rental service for relocators: we find the flat (including private-owner flats on Latvian-only sites), then either sublet a ready flat we rent and furnish (lease with our company, tenant is our subtenant) or arrange a direct lease with the owner for a one-off fee. Requests we can't serve still go to up to three partner agencies. Fees and prices are not stated on the site until decided. Static HTML/CSS/JS, English only, no build step. The font (Plus Jakarta Sans, OFL) is self-hosted in `assets/fonts/` (latin + latin-ext, which Latvian letters need). Leaflet loads from cdnjs only when the map scrolls near.
 
 ## Files
 
