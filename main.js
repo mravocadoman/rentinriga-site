@@ -122,7 +122,7 @@
           kind: 'landlord', name: d.get('name'), email: d.get('email'), phone: d.get('phone'),
           street: d.get('street'), area: d.get('area'), rooms: d.get('rooms'), bedrooms: num(d.get('bedrooms')), m2: num(d.get('m2')),
           floor: num(d.get('floor')), floors: num(d.get('floors')), lift: d.get('lift') || '', rent: num(d.get('rent')),
-          util_summer: num(d.get('util_summer')), util_winter: num(d.get('util_winter')), furnished: d.get('furnished') || '',
+          util_summer: num(d.get('util_summer')), util_winter: num(d.get('util_winter')), furnished: d.get('furnished') || '', heating: d.get('heating') || '',
           available_from: d.get('available_from'), pets: d.get('pets') || '', photos_url: d.get('photos_url'), message: d.get('notes'),
           website: d.get('website'), consent: d.get('consent') === 'on',
         });

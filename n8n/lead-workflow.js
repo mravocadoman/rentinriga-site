@@ -101,7 +101,7 @@ if (kind === 'tenant') {
   const intake = {
     source: 'rfm-form', street, area, rooms: clip(body.rooms, 5), bedrooms: n(body.bedrooms, 10), m2: n(body.m2, 500), floor: floorTxt,
     lift: yn(body.lift, ['yes', 'no']), rent_eur: n(body.rent, 20000), utilities_summer_eur: n(body.util_summer, 2000), utilities_winter_eur: n(body.util_winter, 2000),
-    furnished: yn(body.furnished, ['yes', 'partly', 'no']), available_from: availableFrom, pets: yn(body.pets, ['yes', 'depends', 'no']), photos_url: photos,
+    furnished: yn(body.furnished, ['yes', 'partly', 'no']), heating: yn(body.heating, ['central', 'gas', 'electric', 'stove']), available_from: availableFrom, pets: yn(body.pets, ['yes', 'depends', 'no']), photos_url: photos,
     contact_name: name, contact_phone: phone, contact_email: email, notes: message, submitted_at: new Date().toISOString(),
   };
   landlordIntake = intake;
@@ -110,9 +110,9 @@ if (kind === 'tenant') {
   detail = line('Language', lang === 'lv' ? 'Latvian' : lang === 'ru' ? 'Russian' : '') + line('Address', street) + line('Area', area) + line('Flat', flat) +
     line('Bedrooms', intake.bedrooms) + line('Floor', floorTxt) + line('Lift', intake.lift) +
     line('Utilities summer / winter', (intake.utilities_summer_eur != null || intake.utilities_winter_eur != null) ? 'EUR ' + (intake.utilities_summer_eur ?? '?') + ' / EUR ' + (intake.utilities_winter_eur ?? '?') : '') +
-    line('Furnished', intake.furnished) + line('Available from', availableFrom.split('-').reverse().join('.')) + line('Pets', intake.pets) + line('Photos', photos) +
+    line('Furnished', intake.furnished) + line('Heating', intake.heating === 'stove' ? 'stove or wood (no-go)' : intake.heating) + line('Available from', availableFrom.split('-').reverse().join('.')) + line('Pets', intake.pets) + line('Photos', photos) +
     line('Owner', name) + line('Phone', phone) + line('E-mail', email) + (message ? NL + message + NL : '') + line('Source', source) + line('Page', page);
-  alert = '🔑 Flat offered by owner' + (lang === 'lv' ? ' [LV]' : '') + NL + (street || area || '-') + (flat ? ' | ' + flat : '') + NL + name + NL + [phone, email].filter(Boolean).join(' | ');
+  alert = '🔑 Flat offered by owner' + (lang === 'lv' ? ' [LV]' : '') + NL + (street || area || '-') + (flat ? ' | ' + flat : '') + (intake.heating === 'stove' ? NL + '⚠️ Stove or wood heating' : '') + NL + name + NL + [phone, email].filter(Boolean).join(' | ');
 } else {
   subject = 'Riga Flat Match partner application: ' + (company || name);
   detail = line('Agency', company) + line('Website', website) + line('Contact', name) + line('E-mail', email) +
