@@ -8,6 +8,7 @@ rentinrigalatvia.lv rebuilt from WordPress (Divi) as a lead-generation site: peo
 
 - `index.html`: homepage (hero quick start, how it works, comparison, neighbourhood matcher, area explorer + map, move-in cost calculator, scam tips, 3-step request wizard, FAQ, closing CTA)
 - `partners/`: page for rental agencies, with the partner application form
+- `list-your-flat/` (English) and `lv/izire/` (Latvian, hand-written, reviewed with the latvian-writing pass): flat owners send a flat for long-term rent. Never mention short-term or holiday letting on these pages.
 - `privacy/`: GDPR notice. Keep it in step with what the forms collect and where the data goes.
 - `styles.css`, `main.js`: shared by every page. `main.js` returns early on pages without the wizard.
 - `assets/img/`: gpt-image-2 photos (illustrative; the hero says so)
@@ -81,6 +82,8 @@ Both forms POST `text/plain` JSON to the n8n workflow **Rent in Riga — leads**
    - It contains only fixed text and validated fields (dates, rooms, budget, and areas from the known list), never the name or the notes. That way the form can't be used to mail arbitrary text to a stranger.
    - At most one goes to each address per 24 hours. The workflow remembers a hash of the address, not the address itself.
    - If it fails, nothing else is affected.
+
+Flat owners (`kind: 'landlord'`, from `/list-your-flat/` and `/lv/izire/`) take the same path, with a subject and alert of their own and no automatic e-mail to the owner. They skip the Telegram alert (the flat finder sends its own); instead the node **Send to flat finder** POSTs the flat as JSON to `https://marketingaskola.app.n8n.cloud/webhook/flat-finder-intake` (workflow **Flat finder: Riga**, `source: "rfm-form"`), which scores it like the ss.lv and City24 listings. It runs after the row is saved and the site has its answer, retries 3 times and then gives up quietly, so a failed forward never loses the submission or shows the owner an error; the e-mail to Rihards still has every field.
 
 Failures go to the shared alert workflow.
 

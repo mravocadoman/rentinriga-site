@@ -102,6 +102,46 @@
     });
   }
 
+  /* ---------- Landlord submission (/list-your-flat/, /lv/izire/) ---------- */
+  // n8n saves it as a lead, then forwards it to the flat-finder intake; a failed forward never reaches this page.
+  const landlord = $('#landlord-form');
+  if (landlord) {
+    const status = $('#landlord-status');
+    const LV = document.documentElement.lang === 'lv';
+    const num = (v) => (v === '' || v == null ? null : Number(v));
+    landlord.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!landlord.reportValidity()) return;
+      const d = new FormData(landlord);
+      const btn = $('[type="submit"]', landlord);
+      btn.disabled = true;
+      status.dataset.tone = '';
+      status.textContent = LV ? 'Notiek nosūtīšana…' : 'Sending…';
+      try {
+        await sendLead({
+          kind: 'landlord', name: d.get('name'), email: d.get('email'), phone: d.get('phone'),
+          street: d.get('street'), area: d.get('area'), rooms: d.get('rooms'), bedrooms: num(d.get('bedrooms')), m2: num(d.get('m2')),
+          floor: num(d.get('floor')), floors: num(d.get('floors')), lift: d.get('lift') || '', rent: num(d.get('rent')),
+          util_summer: num(d.get('util_summer')), util_winter: num(d.get('util_winter')), furnished: d.get('furnished') || '',
+          available_from: d.get('available_from'), pets: d.get('pets') || '', photos_url: d.get('photos_url'), message: d.get('notes'),
+          website: d.get('website'), consent: d.get('consent') === 'on',
+        });
+        landlord.reset();
+        status.dataset.tone = 'ok';
+        status.textContent = LV
+          ? 'Paldies! Esam saņēmuši informāciju par Jūsu dzīvokli un divu darba dienu laikā piezvanīsim.'
+          : 'Thank you! We’ve got the details of your flat and will call you within two working days.';
+      } catch {
+        status.dataset.tone = 'error';
+        status.textContent = LV
+          ? 'Informāciju neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet uz rihards.zeila@gmail.com.'
+          : 'That didn’t go through. Please try again, or e-mail rihards.zeila@gmail.com.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   /* ---------- Guides: embed-code copy, take-home pay calculator ---------- */
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const box = b.parentElement.querySelector('textarea');
