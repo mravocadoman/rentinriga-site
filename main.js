@@ -95,7 +95,7 @@
         status.textContent = 'Thanks! We’ve got your application and will be in touch within two working days.';
       } catch {
         status.dataset.tone = 'error';
-        status.textContent = 'That didn’t go through. Please try again, or e-mail rihards.zeila@gmail.com.';
+        status.textContent = 'That didn’t go through. Please try again, or e-mail support@rentinrigalatvia.lv.';
       } finally {
         btn.disabled = false;
       }
@@ -134,8 +134,8 @@
       } catch {
         status.dataset.tone = 'error';
         status.textContent = LV
-          ? 'Informāciju neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet uz rihards.zeila@gmail.com.'
-          : 'That didn’t go through. Please try again, or e-mail rihards.zeila@gmail.com.';
+          ? 'Informāciju neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet uz support@rentinrigalatvia.lv.'
+          : 'That didn’t go through. Please try again, or e-mail support@rentinrigalatvia.lv.';
       } finally {
         btn.disabled = false;
       }
@@ -188,7 +188,7 @@
     short: 'Большинство арендодателей предпочитают длинные договоры, поэтому вариантов на 1–3 месяца меньше. Мы подберём партнёров, которые работают с краткосрочной арендой.',
     asap: 'Как можно скорее', locale: 'ru-RU',
     sending: 'Отправляем заявку…',
-    failed: 'Не получилось отправить. Ваши ответы сохранены, попробуйте ещё раз через минуту или напишите на rihards.zeila@gmail.com.',
+    failed: 'Не получилось отправить. Ваши ответы сохранены, попробуйте ещё раз через минуту или напишите на support@rentinrigalatvia.lv.',
     work: { centre: 'центра', skanste: 'Скансте', teika: 'Тейки / ВЭФ', left: 'левого берега' },
     vibe: { walk: 'всё рядом пешком', quiet: 'тихие улицы', green: 'много зелени', new: 'новые дома', character: 'историческая застройка', cafes: 'кафе и ночная жизнь', value: 'аренда ниже средней' },
     priced: (e, r, f) => `${r}: в среднем ${e}${f === 1 ? ', в пределах бюджета' : f === 0.5 ? ', чуть выше бюджета' : ', выше бюджета'}`,
@@ -213,7 +213,7 @@
     short: 'Most landlords prefer longer leases, so there are fewer options for 1–3 months. We’ll match it with partners that handle short lets.',
     asap: 'ASAP', locale: 'en-GB',
     sending: 'Sending your request…',
-    failed: 'Sorry, that didn’t go through. Your answers are saved, so please try again in a moment, or e-mail rihards.zeila@gmail.com.',
+    failed: 'Sorry, that didn’t go through. Your answers are saved, so please try again in a moment, or e-mail support@rentinrigalatvia.lv.',
     work: { centre: 'the centre', skanste: 'Skanste', teika: 'Teika / VEF', left: 'the left bank' },
     vibe: { walk: 'walkable', quiet: 'quiet', green: 'green', new: 'modern buildings', character: 'historic character', cafes: 'cafés & nightlife', value: 'below-average rent' },
     priced: (e, r, f) => `Average ${e} for a ${r} flat${f === 1 ? ', within your budget' : f === 0.5 ? ', a little over your budget' : ', over your budget'}`,
