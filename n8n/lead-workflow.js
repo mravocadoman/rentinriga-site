@@ -35,7 +35,7 @@ if (body.consent !== true) throw new Error('no consent');
 // Public webhook: every value is cut to size before it goes anywhere.
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const list = (v, n) => (Array.isArray(v) ? v : []).slice(0, 15).map((x) => clip(x, n)).filter(Boolean).join(', ');
-const kind = body.kind === 'partner' ? 'partner' : 'tenant';
+const kind = ['partner', 'landlord'].includes(body.kind) ? body.kind : 'tenant';
 const name = clip(body.name, 100);
 const email = clip(body.email, 254);
 const phone = clip(body.phone, 40);
@@ -63,11 +63,12 @@ const units = clip(body.units, 40);
 const message = clip(body.message, 3000);
 const source = clip(body.source, 200);
 const page = clip(body.page, 300);
-const lang = body.lang === 'ru' ? 'ru' : 'en';
+const lang = ['ru', 'lv'].includes(body.lang) ? body.lang : 'en';
 const langLine = lang === 'ru' ? 'Russian (the lead used the Russian site; reply in Russian if you can)' : '';
 
 const line = (k, v) => (v ? k + ': ' + v + NL : '');
 let subject, detail, alert;
+let landlordIntake = null;
 if (kind === 'tenant') {
   const what = [rooms && rooms + ' rooms', budget && 'up to EUR ' + budget, moveInLv && 'from ' + moveInLv, stay && stay + ' months'].filter(Boolean).join(', ');
   subject = 'Riga Flat Match request: ' + (what || 'flat') + ' | ' + name;
@@ -83,6 +84,32 @@ if (kind === 'tenant') {
   alert = '🏠 New rental request' + (lang === 'ru' ? ' [RU]' : '') + NL + name + ' | ' + (what || '-') + (areas ? NL + 'Areas: ' + areas : '') +
     (relocation === 'employer' ? NL + '💼 Employer-backed' + (company ? ': ' + company : '') : '') +
     NL + [phone, email].filter(Boolean).join(' | ') + (source ? NL + '🔗 ' + source : '');
+} else if (kind === 'landlord') {
+  // A flat offered by its owner. Saved like any lead, then forwarded to the flat-finder intake
+  // ('Flat finder: Riga' scores it like ss.lv / City24 listings). Landlords get no automatic e-mail.
+  const n = (v, max) => { const x = Number(v); return v === '' || v == null || !isFinite(x) ? null : Math.max(0, Math.min(max, Math.round(x))); };
+  const yn = (v, ok) => (ok.includes(v) ? v : '');
+  const street = clip(body.street, 120);
+  const area = clip(body.area, 60);
+  const floor = n(body.floor, 40), floors = n(body.floors, 40);
+  const floorTxt = floor != null ? String(floor) + (floors != null ? '/' + floors : '') : '';
+  const photos = /^https?:[/][/]/i.test(clip(body.photos_url, 500)) ? clip(body.photos_url, 500) : '';
+  const availableFrom = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(body.available_from)) ? String(body.available_from) : '';
+  const intake = {
+    source: 'rfm-form', street, area, rooms: clip(body.rooms, 5), bedrooms: n(body.bedrooms, 10), m2: n(body.m2, 500), floor: floorTxt,
+    lift: yn(body.lift, ['yes', 'no']), rent_eur: n(body.rent, 20000), utilities_summer_eur: n(body.util_summer, 2000), utilities_winter_eur: n(body.util_winter, 2000),
+    furnished: yn(body.furnished, ['yes', 'partly', 'no']), available_from: availableFrom, pets: yn(body.pets, ['yes', 'depends', 'no']), photos_url: photos,
+    contact_name: name, contact_phone: phone, contact_email: email, notes: message, submitted_at: new Date().toISOString(),
+  };
+  landlordIntake = intake;
+  const flat = [intake.rooms && intake.rooms + ' rooms', intake.m2 && intake.m2 + ' m2', intake.rent_eur && 'EUR ' + intake.rent_eur + '/month'].filter(Boolean).join(', ');
+  subject = 'Riga Flat Match flat offered: ' + (street || area || 'flat') + (flat ? ' | ' + flat : '') + ' | ' + name;
+  detail = line('Language', lang === 'lv' ? 'Latvian' : lang === 'ru' ? 'Russian' : '') + line('Address', street) + line('Area', area) + line('Flat', flat) +
+    line('Bedrooms', intake.bedrooms) + line('Floor', floorTxt) + line('Lift', intake.lift) +
+    line('Utilities summer / winter', (intake.utilities_summer_eur != null || intake.utilities_winter_eur != null) ? 'EUR ' + (intake.utilities_summer_eur ?? '?') + ' / EUR ' + (intake.utilities_winter_eur ?? '?') : '') +
+    line('Furnished', intake.furnished) + line('Available from', availableFrom.split('-').reverse().join('.')) + line('Pets', intake.pets) + line('Photos', photos) +
+    line('Owner', name) + line('Phone', phone) + line('E-mail', email) + (message ? NL + message + NL : '') + line('Source', source) + line('Page', page);
+  alert = '🔑 Flat offered by owner' + (lang === 'lv' ? ' [LV]' : '') + NL + (street || area || '-') + (flat ? ' | ' + flat : '') + NL + name + NL + [phone, email].filter(Boolean).join(' | ');
 } else {
   subject = 'Riga Flat Match partner application: ' + (company || name);
   detail = line('Agency', company) + line('Website', website) + line('Contact', name) + line('E-mail', email) +
@@ -128,11 +155,14 @@ alert = alert.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const origin = (inp.headers || {}).origin || '';
 return [{ json: {
   row: {
-    kind, name, email, phone, channel, move_in: moveIn, stay, people, budget, rooms: rooms + (furnished ? ' / furnished: ' + furnished : ''),
-    areas, wants, company: kind === 'partner' ? [company, website, units && units + ' flats'].filter(Boolean).join(' | ') : company,
+    kind, name, email, phone, channel, move_in: landlordIntake ? landlordIntake.available_from : moveIn, stay, people,
+    budget: landlordIntake ? landlordIntake.rent_eur || 0 : budget,
+    rooms: landlordIntake ? [landlordIntake.rooms && landlordIntake.rooms + ' rooms', landlordIntake.m2 && landlordIntake.m2 + ' m2', landlordIntake.floor && 'floor ' + landlordIntake.floor].filter(Boolean).join(', ') : rooms + (furnished ? ' / furnished: ' + furnished : ''),
+    areas: landlordIntake ? landlordIntake.area : areas, wants,
+    company: kind === 'partner' ? [company, website, units && units + ' flats'].filter(Boolean).join(' | ') : landlordIntake ? landlordIntake.street : company,
     message, source: (lang === 'ru' ? '[ru] ' : '') + source, page, consent_at: new Date().toISOString(), status: 'new', sent_to: '', raw: JSON.stringify(body).slice(0, 8000),
   },
-  email, subject, detail, alert, confirm,
+  email, subject, detail, alert, confirm, intake: landlordIntake,
   cors: ORIGINS.includes(origin) ? origin : ORIGINS[0],
 } }];`,
     },
@@ -289,6 +319,43 @@ const confirmMail = node({
   },
 });
 
+// Landlord submissions go on to the flat finder. This runs after the lead is saved and the site has its
+// answer, and a failure here only skips the forward: the row, the e-mail and the Telegram alert stay.
+const isLandlord = node({
+  type: 'n8n-nodes-base.if',
+  version: 2.2,
+  config: {
+    name: 'Landlord?',
+    parameters: {
+      conditions: {
+        options: { caseSensitive: true, leftValue: '', typeValidation: 'loose' },
+        conditions: [{ leftValue: expr("{{ $('Parse and gate').item.json.row.kind }}"), rightValue: 'landlord', operator: { type: 'string', operation: 'equals' } }],
+        combinator: 'and',
+      },
+    },
+  },
+});
+
+const toFlatFinder = node({
+  type: 'n8n-nodes-base.httpRequest',
+  version: 4.5,
+  config: {
+    name: 'Send to flat finder',
+    onError: 'continueRegularOutput',
+    retryOnFail: true,
+    maxTries: 3,
+    waitBetweenTries: 5000,
+    parameters: {
+      method: 'POST',
+      url: 'https://marketingaskola.app.n8n.cloud/webhook/flat-finder-intake',
+      sendBody: true,
+      specifyBody: 'json',
+      jsonBody: "={{ JSON.stringify($('Parse and gate').item.json.intake) }}",
+      options: { timeout: 20000 },
+    },
+  },
+});
+
 // The tenant reply is written by Claude from the request (tenant text goes in as data, never as
 // instructions). 'Pick reply text' validates it and falls back to the fixed confirm.text on any API
 // error or failed check. Live prompt text: n8n workflow Bx3M3FCdtLpM5LkA, node 'Build Claude request'.
@@ -315,4 +382,6 @@ export default workflow('rentinriga-lead', 'Rent in Riga — leads', { settings:
   .to(reply)
   .to(mail)
   .to(ping)
-  .to(wantsConfirm.onTrue(buildAsk.to(askClaude).to(pickText).to(confirmMail)));
+  .to(isLandlord
+    .onTrue(toFlatFinder)
+    .onFalse(wantsConfirm.onTrue(buildAsk.to(askClaude).to(pickText).to(confirmMail))));

@@ -343,7 +343,7 @@ def prices_page():
 
 
 def sitemap(guides=()):
-    urls = ['', 'ru/', 'how-to-rent-in-riga/', 'riga-rent-prices/', 'guides/', *guides, 'areas/'] + [f'areas/{a["id"]}/' for a in AREAS] + ['partners/', 'privacy/', 'ru/privacy/']
+    urls = ['', 'ru/', 'how-to-rent-in-riga/', 'riga-rent-prices/', 'guides/', *guides, 'areas/'] + [f'areas/{a["id"]}/' for a in AREAS] + ['partners/', 'list-your-flat/', 'lv/izire/', 'privacy/', 'ru/privacy/']
     today = date.today().isoformat()
     body = ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding='utf-8')

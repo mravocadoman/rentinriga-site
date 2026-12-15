@@ -5,7 +5,6 @@
   "Riga Flat Match": "Riga Flat Match",
   "How Riga Flat Match collects, uses and shares the details you send us.": "Как Riga Flat Match собирает, использует и передаёт данные, которые вы нам отправляете.",
   "Get flat offers": "Получить предложения",
-  "Last updated 3 November 2026": "Обновлено 3 ноября 2026",
   "Privacy notice": "Политика конфиденциальности",
   "This notice explains what we do with the details you send through rentinrigalatvia.lv, who we share them with and what your rights are.": "Здесь объясняется, что мы делаем с данными, которые вы отправляете через rentinrigalatvia.lv, кому их передаём и какие у вас права.",
   "Who we are": "Кто мы",
@@ -36,7 +35,6 @@
   "Cookies and storage on your device": "Cookies и хранение на вашем устройстве",
   "We don’t use advertising or analytics cookies. While you fill in the request form, your answers are saved in your own browser’s storage so a reload doesn’t lose them, and they’re cleared when you send the form. We also keep a note of how you arrived for the duration of your visit. None of this is shared until you press send.": "Мы не используем рекламные и аналитические cookies. Пока вы заполняете форму, ответы сохраняются в хранилище вашего браузера, чтобы не потеряться при перезагрузке, и удаляются после отправки. Также на время визита запоминается, как вы к нам попали. Ничего из этого не передаётся, пока вы не нажмёте «Отправить».",
   "How long we keep it": "Как долго мы храним данные",
-  "We keep rental requests and agency applications for 12 months after we receive them, then delete them. We delete them sooner if you ask.": "Мы храним заявки арендаторов и агентств 12 месяцев после получения, затем удаляем. По вашей просьбе удалим раньше.",
   "Your rights": "Ваши права",
   "You can ask to see, correct or delete your data, to restrict or object to how we use it, or to receive a copy. You can withdraw your consent at any time by e-mailing": "Вы можете попросить показать, исправить или удалить ваши данные, ограничить их использование или возразить против него, а также получить копию. Отозвать согласие можно в любой момент, написав на",
   ". Withdrawing consent stops any further sharing, but it doesn’t undo what was shared before. You also have the right to complain to Latvia’s Data State Inspectorate (": ". Отзыв согласия останавливает дальнейшую передачу, но не отменяет то, что уже передано. Вы также вправе подать жалобу в Государственную инспекцию данных Латвии (",
@@ -48,5 +46,11 @@
   "Visit statistics:": "Статистика посещений:",
   "we use Cloudflare Web Analytics to count page views. It sets no cookies and doesn’t follow individual visitors across sites; Cloudflare receives your IP address, the page and the referring website when the page loads. The legal basis is our legitimate interest in knowing which pages people use (Art. 6(1)(f)).": "мы считаем просмотры страниц с помощью Cloudflare Web Analytics. Сервис не ставит cookies и не отслеживает отдельных посетителей на других сайтах; при загрузке страницы Cloudflare получает ваш IP-адрес, адрес страницы и сайт, с которого вы перешли. Основание — наш законный интерес знать, какими страницами пользуются (ст. 6(1)(f)).",
   "Riga Flat": "Riga Flat",
-  "Match": "Match"
+  "Match": "Match",
+  "Last updated 15 December 2026": "Обновлено 15 декабря 2026",
+  "Flats offered by owners:": "Квартиры, которые предлагают владельцы:",
+  "address, area, rooms, size, floor, lift, rent, utility costs, furnishing, availability date, pets, a link to photos, your name, phone, e-mail and any notes.": "адрес, район, комнаты, площадь, этаж, лифт, арендная плата, коммунальные платежи, мебель, дата, с которой квартира свободна, животные, ссылка на фото, ваше имя, телефон, e-mail и комментарии.",
+  "To assess a flat you offer and contact you about renting it.": "Чтобы оценить предложенную вами квартиру и связаться с вами о её аренде.",
+  "We keep the details in our own list of flats, which we store with n8n and Google (Google Sheets). The legal basis is taking steps at your request (Art. 6(1)(b)).": "Данные мы храним в собственном списке квартир в n8n и Google (Google Sheets). Основание — действия по вашему запросу (ст. 6(1)(b)).",
+  "We keep rental requests, agency applications and flat offers for 12 months after we receive them, then delete them. We delete them sooner if you ask.": "Мы храним заявки арендаторов и агентств, а также предложения квартир 12 месяцев после получения, затем удаляем. По вашей просьбе удалим раньше."
 }
