@@ -83,7 +83,7 @@ Both forms POST `text/plain` JSON to the n8n workflow **Rent in Riga — leads**
    - At most one goes to each address per 24 hours. The workflow remembers a hash of the address, not the address itself.
    - If it fails, nothing else is affected.
 
-Flat owners (`kind: 'landlord'`, from `/list-your-flat/` and `/lv/izire/`) take the same path, with a subject and alert of their own and no automatic e-mail to the owner. After Telegram, the node **Send to flat finder** POSTs the flat as JSON to `https://marketingaskola.app.n8n.cloud/webhook/flat-finder-intake` (workflow **Flat finder: Riga**, `source: "rfm-form"`), which scores it like the ss.lv and City24 listings. It runs after the row is saved and the site has its answer, retries 3 times and then gives up quietly, so a failed forward never loses the submission or shows the owner an error; the e-mail to Rihards still has every field.
+Flat owners (`kind: 'landlord'`, from `/list-your-flat/` and `/lv/izire/`) take the same path, with a subject and alert of their own and no automatic e-mail to the owner. They skip the Telegram alert (the flat finder sends its own); instead the node **Send to flat finder** POSTs the flat as JSON to `https://marketingaskola.app.n8n.cloud/webhook/flat-finder-intake` (workflow **Flat finder: Riga**, `source: "rfm-form"`), which scores it like the ss.lv and City24 listings. It runs after the row is saved and the site has its answer, retries 3 times and then gives up quietly, so a failed forward never loses the submission or shows the owner an error; the e-mail to Rihards still has every field.
 
 Failures go to the shared alert workflow.
 

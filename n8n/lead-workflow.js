@@ -320,7 +320,8 @@ const confirmMail = node({
 });
 
 // Landlord submissions go on to the flat finder. This runs after the lead is saved and the site has its
-// answer, and a failure here only skips the forward: the row, the e-mail and the Telegram alert stay.
+// answer, and a failure here only skips the forward: the row and the e-mail stay. Landlords skip the
+// Telegram alert here because the flat finder sends its own.
 const isLandlord = node({
   type: 'n8n-nodes-base.if',
   version: 2.2,
@@ -381,7 +382,6 @@ export default workflow('rentinriga-lead', 'Rent in Riga — leads', { settings:
   .to(save)
   .to(reply)
   .to(mail)
-  .to(ping)
   .to(isLandlord
     .onTrue(toFlatFinder)
-    .onFalse(wantsConfirm.onTrue(buildAsk.to(askClaude).to(pickText).to(confirmMail))));
+    .onFalse(ping.to(wantsConfirm.onTrue(buildAsk.to(askClaude).to(pickText).to(confirmMail)))));
